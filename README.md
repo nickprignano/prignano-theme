@@ -12,7 +12,7 @@ It's plain CSS and JavaScript with no dependencies and no build step, so it work
 - `THEME_INIT_SCRIPT`: a one-line script to inline in `<head>` so a saved theme applies before the first paint.
 - `initThemeToggle()`: wires up the toggle in the browser.
 - `art/`: the line-art library (below). It has no CSS or header dependency.
-- `NAV` and `OWNER`: the shared links (Blog, Contact, Games, Projects, Resume, and the Book me to speak pill) and the name, avatar and contact email. Contact goes to the contact page on prignano.ai, which lists Nick's socials and has the message form; Book me to speak opens the same form with the speaking topic picked.
+- `NAV` and `OWNER`: the shared links (Blog, Contact, Projects, Resume, and the Book me to speak pill) and the name, avatar and contact email. Contact goes to the contact page on prignano.ai, which lists Nick's socials and has the message form; Book me to speak opens the same form with the speaking topic picked.
 
 Dark mode follows the system setting until the reader picks one. The choice is saved in a cookie for the whole `prignano.ai` domain, so it follows them from site to site, with `localStorage` as a fallback.
 
@@ -42,7 +42,7 @@ Every page on every site is `--page-width` wide: up to 1080px, with 24px from th
 
 | Option | Purpose |
 | --- | --- |
-| `current` | Id of the link for the page being shown (`projects`, `resume`, `games`, `blog`, `speak`, `contact`, or one of `links`) |
+| `current` | Id of the link for the page being shown (`projects`, `resume`, `blog`, `speak`, `contact`, or one of `links`) |
 | `bio` | Short line under the name |
 | `home` | Where the name and avatar link to (default `https://prignano.ai/`) |
 | `links` | Site-specific links (`{ id, label, href, cta }`). All links are sorted A to Z by label, with `cta: true` links drawn as a pill and placed last |
