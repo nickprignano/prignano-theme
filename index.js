@@ -10,15 +10,14 @@ export const OWNER = {
 
 /**
  * Links shown on every site. The header sorts them by label, with `cta`
- * links (drawn as a bold pill, used for the speaking invitation) last.
+ * links (drawn as a bold pill, used for Contact) last.
  * `id` marks the current site or page.
  */
 export const NAV = [
   { id: "projects", label: "Projects", href: "https://prignano.ai/projects" },
   { id: "resume", label: "Resume", href: "https://prignano.ai/resume" },
   { id: "blog", label: "Blog", href: "https://blog.prignano.ai/" },
-  { id: "speak", label: "Book me to speak", href: "https://prignano.ai/contact?topic=speaking", cta: true },
-  { id: "contact", label: "Contact", href: "https://prignano.ai/contact" },
+  { id: "contact", label: "Contact", href: "https://prignano.ai/contact", cta: true },
 ];
 
 /** Links in every footer, before the site's own. */
