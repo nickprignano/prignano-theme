@@ -118,8 +118,8 @@ piece.step(0); // still frame; call step(dt) each animation frame to animate
 
 ## Changing the theme
 
-1. Change it here through a pull request, bump `version` in `package.json`, and tag the merge commit (`v0.3.0`).
-2. In each site, run the install command above with the new tag, in its own pull request.
+1. Change it here through a pull request and bump `version` in `package.json` (and `release.version` / `release.tag` in `brand/profile.json`). Merging to `main` automatically tags `v<version>` and publishes a GitHub Release via `.github/workflows/release-tag.yml`.
+2. In each active consumer listed in `consumers.json` (`prignano.ai`, `blog.prignano.ai`, `vibes.prignano.ai`), update the pin to the new release in its own pull request.
 
 Sites stay on the version they pin until they're updated, so a theme change never breaks a site by surprise.
 

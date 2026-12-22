@@ -29,4 +29,5 @@ Four rules after the community "Karpathy guidelines" (MIT), reworded for agents 
 
 ```bash
 npm test
+npm run leak-check
 ```
