@@ -1,0 +1,61 @@
+name: Release tag
+
+# Creates annotated tag v<version> and a GitHub Release on push to main when
+# package.json and brand/profile.json agree on a version that has no tag yet.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check version and tag
+        id: meta
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            const profile = JSON.parse(fs.readFileSync("brand/profile.json", "utf8"));
+            const expectedTag = `v${pkg.version}`;
+            if (profile.release?.version !== pkg.version) {
+              console.error(`Version mismatch: package.json=${pkg.version}, brand/profile.json=${profile.release?.version}`);
+              process.exit(1);
+            }
+            if (profile.release?.tag !== expectedTag) {
+              console.error(`Tag mismatch: expected ${expectedTag}, brand/profile.json=${profile.release?.tag}`);
+              process.exit(1);
+            }
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `tag=${expectedTag}\n`);
+          '
+          TAG="$(grep '^tag=' "$GITHUB_OUTPUT" | cut -d= -f2)"
+          if [ -n "$(git ls-remote --tags origin "refs/tags/${TAG}")" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Tag ${TAG} already exists; skipping."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Run tests
+        if: steps.meta.outputs.exists == 'false'
+        run: npm test
+      - name: Create tag and GitHub Release
+        if: steps.meta.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$TAG" -m "Release $TAG"
+          git push origin "refs/tags/$TAG"
+          gh release create "$TAG" --generate-notes --title "$TAG"

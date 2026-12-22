@@ -1,0 +1,38 @@
+name: CI
+
+# Runs the test suite, validates consumers.json, and checks for leaked secrets,
+# GUIDs, emails, image metadata, and private denylist terms.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - name: Validate consumers.json
+        run: node -e "JSON.parse(require('node:fs').readFileSync('consumers.json','utf8'))"
+
+  leak-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: false
+      - run: node scripts/leak-check.mjs "$RANGE"
+        env:
+          LEAK_DENYLIST: ${{ secrets.LEAK_DENYLIST }}
+          RANGE: ${{ github.event.pull_request.base.sha || github.event.before }}..${{ github.event.pull_request.head.sha || github.sha }}

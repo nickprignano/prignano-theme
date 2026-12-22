@@ -12,6 +12,7 @@
   "files": ["index.js", "index.d.ts", "theme.css", "art"],
   "sideEffects": ["*.css"],
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "leak-check": "node scripts/leak-check.mjs"
   }
 }

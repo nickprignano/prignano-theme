@@ -1,0 +1,45 @@
+{
+  "consumers": [
+    {
+      "repo": "nickprignano/prignanodotai-web",
+      "site": "https://prignano.ai",
+      "mode": "npm-tarball",
+      "pinFile": "package.json",
+      "deploy": "cloudflare-workers-builds",
+      "checks": [
+        "npm run typecheck",
+        "npm test",
+        "npm run check:content",
+        "npm run leak-check"
+      ]
+    },
+    {
+      "repo": "nickprignano/blog-prignano-ai",
+      "site": "https://blog.prignano.ai",
+      "mode": "npm-tarball",
+      "pinFile": "package.json",
+      "deploy": "cloudflare-workers-builds",
+      "checks": [
+        "npm run build",
+        "npm run leak-check"
+      ]
+    },
+    {
+      "repo": "nickprignano/vibes",
+      "site": "https://vibes.prignano.ai",
+      "mode": "jsdelivr-pwa",
+      "pinFiles": [
+        "index.html",
+        "src/main.js"
+      ],
+      "postPin": [
+        "node tools/sw-version.mjs"
+      ],
+      "deploy": "cloudflare-workers-builds",
+      "checks": [
+        "node --test"
+      ],
+      "notes": "tools/sw-version.mjs themeUrl() currently requires a 40-char commit SHA unless updated to also accept vX.Y.Z tags; pin the tag's commit SHA or update sw-version.mjs."
+    }
+  ]
+}
